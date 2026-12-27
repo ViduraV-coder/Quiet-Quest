@@ -7,7 +7,7 @@ const noteOf = (c, two) => two ? line('M-12 14V-22H16V8', c, 5) + line('M-12-18H
 
 Object.assign(scenes, {
   studio: {
-    name: 'Sound Studio', about: 'See how sound works, without a sound', face: 'drum', passer: 'quaver', hole: null,
+    name: 'Sound Studio', about: 'See how sound works', face: 'drum', passer: 'quaver', hole: null,
     spots: [{ x: 500, y: 490, pose: 'dance' }, { x: 1110, y: 500, pose: 'scope' }, { x: 800, y: 480, pose: 'bow' }, { x: 640, y: 660, pose: 'sit' }],
     front: () => some(12, i => 40 + i * 24).flatMap((x, i) => i < 6 ? [x, 1600 - x] : []).map((x, i) => oval(x, 890, 13, 9, '#4d4668') + oval(x, 884, 9, 9, lit(lampInk[(i >> 1) % 5]))).join(''),
     draw: night => [

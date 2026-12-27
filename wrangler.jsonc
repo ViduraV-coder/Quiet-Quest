@@ -1,0 +1,8 @@
+// Cloudflare reads this when it deploys the site. There is nothing to build: it uploads this folder.
+{
+  "name": "quiet-quest",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./" }
+}

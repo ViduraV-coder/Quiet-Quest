@@ -24,7 +24,7 @@ function paintScene() {
 function changeScene(id) {
   if (id === store.scene) return;
   hideBoard();
-  leaveScene();
+  saveScene();
   store.scene = id;
   save();
   paintPickers();
@@ -100,18 +100,18 @@ function begin(practice) {
   Object.assign(room, { level: 0, over: 0, near: 0, calm: 0, murk: 0, hushed: 0, loud: false, stars: 0, noisy: false, tuning: false });
   game.live = true; game.deaf = practice; game.paused = false;
   document.body.classList.add('playing');
-  for (const s in keep) delete keep[s];
   $('home').hidden = true; $('startCard').hidden = false; $('micCard').hidden = true;
   $('dock').hidden = false; $('noise').hidden = !practice;
   $('pause').setAttribute('aria-label', 'Pause'); $('pause').classList.remove('on');
   board.queue = []; board.told = []; board.rest = 0; board.factIn = between(speed().fact); hideBoard();
-  measureStage(); clearStage();
+  measureStage(); clearStage(); fillScene();
   lastHeard = performance.now();
   clearInterval(timer);
   timer = setInterval(listen, 100);
   stayAwake(); showControls();
 }
 function finish() {
+  saveScene();
   clearInterval(timer); room.turn++;
   game.live = game.deaf = game.paused = false;
   closeMic();
@@ -158,7 +158,9 @@ const tell = words => { $('news').textContent = words; };
 async function stayAwake() {
   try { if (game.live && !awake) { awake = await navigator.wakeLock.request('screen'); awake.addEventListener('release', () => { awake = null; }); } } catch { /* not supported, no harm done */ }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && game.live) { audio?.resume(); stayAwake(); } });
+setInterval(saveScene, 5000);
+addEventListener('pagehide', saveScene);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveScene(); if (!document.hidden && game.live) { audio?.resume(); stayAwake(); } });
 
 /* ---------- measuring the room ---------- */
 
@@ -254,10 +256,10 @@ $('reset').onclick = () => {
   if (!sure) { $('reset').textContent = 'Sure?'; sure = setTimeout(() => { sure = 0; $('reset').textContent = 'Reset'; }, 2600); return; }
   clearTimeout(sure); sure = 0;
   $('reset').textContent = 'Reset';
-  delete keep[store.scene];
   hideBoard();
   Object.assign(room, { calm: 0, stars: 0, loud: false, murk: 0, over: 0 });
   clearStage();
+  saveScene();
 };
 
 const clock = { left: 0 };
@@ -388,6 +390,7 @@ $('about').addEventListener('click', e => {
 
 const opens = (btn, dlg, first) => { $(btn).onclick = () => { first?.(); $(dlg).showModal(); }; };
 opens('helpBtn', 'helpDlg');
+for (const b of ['privacyBtn', 'privacyBtn2']) opens(b, 'privacyDlg', () => $('helpDlg').close());
 for (const b of ['squadBtn', 'albumBtn']) opens(b, 'squadDlg', () => { shelf = store.scene; paintAlbum(); });
 opens('setBtn', 'setDlg', () => { const ok = game.live && !game.deaf; $('tuneBtn').disabled = !ok; $('tuneHint').textContent = ok ? 'Five seconds of quiet, then five of normal talking.' : game.deaf ? 'This needs a microphone.' : 'Press Start first, then come back here.'; });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));

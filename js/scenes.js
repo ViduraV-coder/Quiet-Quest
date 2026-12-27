@@ -101,7 +101,7 @@ const scenes = {
     ]
   },
   lab: {
-    name: 'Element Lab', about: 'Watch them mix and make new things', face: 'sodium', passer: 'bubble', hole: null,
+    name: 'Element Lab', about: 'Mix and make new things', face: 'sodium', passer: 'bubble', hole: null,
     spots: [{ x: 520, y: 500, pose: 'look' }, { x: 1080, y: 500, pose: 'dig' }, { x: 800, y: 470, pose: 'look' }, { x: 640, y: 660, pose: 'sit' }],
     front: () => [[30, '#ff5d8a'], [74, '#46c6bd'], [118, '#ffd23e'], [1482, '#7a63f0'], [1526, '#ff8a3d'], [1570, '#5cb83e']].map((t, i) => /* test tubes in the corners */ slab(t[0] - 15, 836, 30, 100, '#effcff', 15, 'stroke="#7fb4bf" stroke-width="3"') + slab(t[0] - 11, 858 + (i % 3) * 9, 22, 70, lit(t[1]), 11) + slab(t[0] - 8, 842, 4, 60, '#fff', 2) + slab(t[0] - 19, 830, 38, 10, '#d5eff5', 5, 'stroke="#7fb4bf" stroke-width="3"')).join(''),
     draw: night => [

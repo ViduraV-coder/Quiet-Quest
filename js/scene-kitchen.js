@@ -5,7 +5,7 @@ const ladle = (kind, c) => line('M0 0V56', '#8b6a4c', 6) + (kind === 0 ? solid('
 
 Object.assign(scenes, {
   kitchen: {
-    name: 'Magic Kitchen', about: 'Popping, melting and fizzing food', face: 'egg', passer: 'orange', hole: null,
+    name: 'Magic Kitchen', about: 'Food that pops and melts', face: 'egg', passer: 'orange', hole: null,
     spots: [{ x: 500, y: 490, pose: 'warm' }, { x: 1110, y: 500, pose: 'look' }, { x: 800, y: 480, pose: 'eat' }, { x: 640, y: 660, pose: 'sit' }],
     front: () => [[34, '#ff6b5e'], [88, '#ffc53d'], [1512, '#8bc94f'], [1566, '#ff6b5e']].map(([x, c], i) => orb(x, 884 - (i % 2) * 8, 30, 28, c, 5) + gloss(x - 10, 868 - (i % 2) * 8, 8, 5) + line(`M${x} ${858 - (i % 2) * 8}q2-10 10-14`, '#5f8f3a', 5)).join(''),
     draw: night => [

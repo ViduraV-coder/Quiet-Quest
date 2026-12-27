@@ -20,6 +20,23 @@ try {
 } catch { /* nothing saved yet, or storage is blocked */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* carry on without it */ } };
 
+// Who is in each scene, kept apart from the settings because it's saved every few seconds.
+// Playing without a microphone has its own crowd, so it can't fill up the real one.
+const CROWDS = 'shh-squad-2-crowds';
+function readCrowds() {
+  const all = { real: {}, practice: {} };
+  try {
+    const old = JSON.parse(localStorage.getItem(CROWDS));
+    for (const mode of Object.keys(all)) for (const s of Object.keys(scenes)) {
+      const list = old?.[mode]?.[s];
+      if (Array.isArray(list)) all[mode][s] = list.filter(c => Array.isArray(c) && Object.hasOwn(crew, c[0]) && crew[c[0]].in === s && c.slice(1, 4).length === 3 && c.slice(1, 4).every(Number.isFinite)).slice(0, tuning.most);
+    }
+  } catch { /* nothing saved yet, or it can't be read */ }
+  return all;
+}
+const saveCrowds = () => { try { localStorage.setItem(CROWDS, JSON.stringify(crowds)); } catch { /* carry on without it */ } };
+const crowds = readCrowds();
+
 // testing keeps its own collection, so his starts empty
 const testing = () => tuning.testing && store.speed === 'fast';
 const speed = () => testing() ? tuning.test : tuning.real;

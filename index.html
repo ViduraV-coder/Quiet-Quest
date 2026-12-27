@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -55,7 +57,7 @@
       <div class="pop menu" id="sceneList" role="menu" aria-label="Choose a scene" hidden></div>
     </div>
     <button class="dark" id="start">Start</button>
-    <p class="note">Your browser will ask to use the microphone. Audio is measured on this device and never recorded or sent anywhere.</p>
+    <p class="note">Your browser will ask to use the microphone. Audio is measured on this device and never recorded or sent anywhere. <button class="link" id="privacyBtn">Privacy</button></p>
   </div>
   <div class="card left" id="micCard" role="alertdialog" aria-labelledby="micH" hidden>
     <h2 id="micH">The game needs to hear the room</h2>
@@ -79,7 +81,7 @@
   <header><h2 id="helpH">How Quiet Quest works</h2><button data-close>Close</button></header>
   <p>The quieter you are, the more fun they have.</p>
   <h3>How to play</h3>
-  <ol><li>Pick a scene and press Start.</li><li>Stay quiet. About every two minutes somebody new comes out, and they stay.</li><li>Just watch. They do funny things when they meet each other, and facts pop up by themselves. There's nothing to press.</li><li>When the scene is full, press Reset for a new crowd. Everyone you've found stays saved.</li><li>Press the button at the top left to see who you've found. Can you find all 96?</li></ol>
+  <ol><li>Pick a scene and press Start.</li><li>Stay quiet. About every two minutes somebody new comes out, and they stay.</li><li>Just watch. They do funny things when they meet each other, and facts pop up by themselves. There's nothing to press.</li><li>When the scene is full, press Reset for a new crowd. Everyone you've found stays saved.</li><li>You can close the page. When you press Start again, everyone will be where you left them.</li><li>Press the button at the top left to see who you've found. Can you find all 96?</li></ol>
   <h3>Common, uncommon, rare, legendary</h3>
   <p>Some turn up all the time and some hardly ever. Every scene has one legendary character, and it takes a lot of quiet to meet it.</p>
   <h3>If it gets loud</h3>
@@ -91,8 +93,22 @@
   <h3>At night</h3>
   <p>In the evening the scene gets dark and they get sleepy too.</p>
   <h3>For grown-ups</h3>
-  <p>Settings has a meter. Drag its line to choose how loud is too loud, or let it measure the room. Nothing is recorded or sent anywhere, and there are no accounts. Settings and the collection stay in this browser.</p>
+  <p>Settings has a meter. Drag its line to choose how loud is too loud, or let it measure the room. Nothing is recorded or sent anywhere, and there are no accounts. Settings, the collection and who is in each scene stay in this browser. <button class="link" id="privacyBtn2">Read the privacy policy</button></p>
   <p class="note">Inspired by <a href="https://www.shysafari.com/" target="_blank" rel="noopener">Shy Safari</a> from teacher.dev. Quiet Quest is a separate project with its own code and artwork. Developed by <a href="https://viduvish.dev" target="_blank" rel="noopener">viduvish.dev</a></p>
+</dialog>
+
+<dialog id="privacyDlg" aria-labelledby="privacyH">
+  <header><h2 id="privacyH">Privacy policy</h2><button data-close>Close</button></header>
+  <p>Quiet Quest has no accounts, adverts, tracking or cookies. It never asks for a name or any other details.</p>
+  <h3>The microphone</h3>
+  <p>The game asks to use the microphone so it can tell how loud the room is. It measures the volume on your device, moment by moment. Sound is never recorded, saved or sent anywhere. You can say no and play without it, or turn it off later in your browser's settings.</p>
+  <h3>What is saved</h3>
+  <p>Your settings, the characters you've found and who is in each scene. They're saved in this browser, on this device, so you don't lose them when the page reloads. Nobody else can see them. To delete them, clear this site's data in your browser's settings.</p>
+  <h3>Other companies</h3>
+  <p>Cloudflare delivers the website, and Google Fonts delivers the lettering. Like any website, they see your internet (IP) address and what kind of browser you use when the page loads. They don't get any sound or anything about the game. See the policies from <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>.</p>
+  <h3>Questions</h3>
+  <p>Quiet Quest is made by Vidura Vishwanath in London. Email <a href="mailto:hello@viduvish.dev">hello@viduvish.dev</a>. If you're unhappy with the answer, you can contact the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+  <p class="note">Last updated 27 December 2026.</p>
 </dialog>
 
 <dialog id="squadDlg" aria-labelledby="squadH">

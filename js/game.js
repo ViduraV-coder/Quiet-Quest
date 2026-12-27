@@ -323,12 +323,17 @@ const scareOff = n => pals.filter(c => c.state !== 'flee').sort(() => Math.rando
 
 /* ---------- the loop ---------- */
 
-// each scene remembers who was in it, so he can hop between them
-const keep = {};
-function leaveScene() { if (game.live) keep[store.scene] = pals.filter(c => c.state !== 'flee').map(c => [c.id, c.x, c.d]); }
+// each scene remembers who was in it, so he can hop between them, reload the page or come back tomorrow
+const keep = () => crowds[game.deaf ? 'practice' : 'real'];
+const tidy = n => Math.round(n * 1000) / 1000;
+function saveScene() {
+  if (!game.live) return;
+  keep()[store.scene] = pals.filter(c => c.state !== 'flee').map(c => [c.id, tidy(c.x), tidy(c.d), Math.round(c.age)]);
+  saveCrowds();
+}
 function fillScene() {
   if (!game.live) return;
-  for (const [id, x, d] of keep[store.scene] || []) { const c = new Pal(id); c.x = clamp(x, .06, .94); c.d = d; c.high = c.info.fly || 0; c.place(); pals.push(c); }
+  for (const [id, x, d, age] of keep()[store.scene] || []) { const c = new Pal(id); c.x = clamp(x, .06, .94); c.d = clamp(d, 0, 1); c.age = age; c.high = c.info.fly || 0; c.place(); pals.push(c); }
 }
 function clearStage() {
   [...plays].forEach(stopPlay);

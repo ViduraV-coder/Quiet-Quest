@@ -31,7 +31,7 @@ Then open http://localhost:3500. The microphone only works on `localhost` or an 
 
 ## Privacy
 
-Sound is measured on your device. It's never recorded or sent anywhere, and there's no tracking.
+Sound is measured on your device. It's never recorded or sent anywhere, and there's no tracking. Settings, the collection and who is in each scene are saved in your own browser.
 
 ## Credit
 
