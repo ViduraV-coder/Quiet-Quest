@@ -53,7 +53,11 @@ async function openMic(id) {
   ear = audio.createAnalyser();
   ear.fftSize = 2048;
   wave = new Float32Array(ear.fftSize);
-  audio.createMediaStreamSource(stream).connect(ear);
+  // mostly the range voices are in: a fan's rumble is below it, a cheap microphone's hiss is above it
+  const low = audio.createBiquadFilter(), high = audio.createBiquadFilter();
+  low.type = 'highpass'; low.frequency.value = 250; high.type = 'lowpass'; high.frequency.value = 5000;
+  audio.createMediaStreamSource(stream).connect(low).connect(high).connect(ear);
+  hum.heard = []; hum.count = 0;
   stream.getAudioTracks()[0].addEventListener('ended', () => { if (game.live) { finish(); noMic('NotFoundError'); } });
 }
 function closeMic() {
@@ -61,12 +65,28 @@ function closeMic() {
   if (audio && audio.state !== 'closed') audio.close();
   stream = audio = ear = wave = null;
 }
+// The steady sound that's always there: a fan, a heater, the microphone's own hiss. It's learned while playing
+// and the volume is measured from it. A fan stays level and a voice goes up and down, which is how they're told
+// apart, so talking for a long time never turns into background.
+const hum = { heard: [], level: -64, count: 0 };
+const share = (list, part) => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) * part)];
+function learnHum(db) { // ten times a second, looking back over 8 seconds
+  hum.heard.push(db); if (hum.heard.length > 80) hum.heard.shift();
+  hum.count++;
+  const quietest = clamp(share(hum.heard, .2), -64, -24), lately = hum.heard.slice(-40);
+  if (hum.count <= 20) hum.level = quietest; // the first two seconds
+  else if (quietest < hum.level) hum.level = Math.max(quietest, hum.level - .4);
+  else if (lately.length === 40 && share(lately, .9) - share(lately, .1) < 4) hum.level = Math.min(clamp(share(lately, .2), -64, -24), hum.level + .6); // four level seconds: something has been switched on
+}
 function loudness() {
   if (game.deaf) return room.noisy ? 88 : 14 + sin(performance.now() / 700) * 4;
   ear.getFloatTimeDomainData(wave);
   let sum = 0;
   for (const v of wave) sum += v * v;
-  return clamp((20 * Math.log10(Math.sqrt(sum / wave.length) + 1e-7) + 70) * 100 / 60, 0, 100); // about -70dB is silence, -10dB is shouting
+  const db = 20 * Math.log10(Math.sqrt(sum / wave.length) + 1e-7);
+  if (db < -95) return 0; // nothing coming in yet, or the microphone is muted
+  learnHum(db);
+  return clamp(15 + (db - hum.level) * 85 / (-10 - hum.level), 0, 100); // 15 is just the background, 100 is shouting (-10dB)
 }
 
 const reasons = {
@@ -139,11 +159,12 @@ function listen() {
   r.hushed -= dt;
   if (!r.loud) {
     if (r.near > .6 && r.hushed <= 0 && past < 15) { r.hushed = 12; hush(); tell('Shh, nearly too loud'); }
-    if (r.over > (past > 15 ? 1 : 6)) { r.loud = true; r.leave = .9; r.waves = 0; r.calm = 0; freeze(); tell('Too loud!'); }
+    if (r.over > (past > 15 ? 1 : 6)) { r.loud = true; r.under = 0; r.leave = .9; r.waves = 0; r.calm = 0; freeze(); tell('Too loud!'); }
   } else {
     r.murk = Math.min(.72, r.murk + dt * .8);
-    if (past <= 0) { r.loud = false; thaw(); tell('Nice and quiet'); }
-    else if (store.mode === 'hide' && (r.leave -= dt) <= 0) { scareOff(r.waves ? 3 : 1); r.waves++; r.leave = 5; }
+    r.under = past <= 0 ? r.under + dt : 0;
+    if (r.under > 1.5) { r.loud = false; r.over = 0; thaw(); tell('Nice and quiet'); } // a breath between words isn't quiet yet
+    else if (past > 0 && store.mode === 'hide' && (r.leave -= dt) <= 0) { scareOff(r.waves ? 3 : 1); r.waves++; r.leave = 5; }
   }
   if (!r.loud) {
     r.murk = Math.max(0, r.murk - dt * .3);
