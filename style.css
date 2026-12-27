@@ -95,7 +95,7 @@ nav{position:relative;z-index:6}
 .tl{left:16px;top:16px}.tr{right:16px;top:16px}.bl{left:16px;bottom:16px}.br{right:16px;bottom:16px}
 .tr.two,.br.two{right:68px}
 nav>button svg,#pick>button>svg,.menu svg,#squadDlg header svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#badge svg{width:44px;height:44px;stroke:none}
+#badge svg{width:30px;height:30px;stroke:none;fill:none}
 .pop{position:fixed;background:#fff;border-radius:18px;box-shadow:0 10px 25px #0f172a40;z-index:2}
 #hopList{right:16px;bottom:68px;width:256px;max-height:min(372px,60vh);overflow:auto}
 .menu{padding:6px 0}

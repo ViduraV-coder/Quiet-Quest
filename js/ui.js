@@ -398,7 +398,7 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 /* ---------- off we go ---------- */
 
 $('hero').innerHTML = `<clipPath id="ring"><circle cx="100" cy="88" r="94"/></clipPath><g clip-path="url(#ring)">${shape('M0-6h200v200H0z', '#ffd25e') + shape('M0 150Q50 126 100 142T200 136V200H0z', '#8fd46a')}${move(52, 52, buildPal('oxygen'), .5) + move(-14, 26, buildPal('whitecell'), .66) + move(98, 64, buildPal('ladybird'), .56)}</g>`;
-$('badge').innerHTML = `<svg viewBox="0 0 44 44" aria-hidden="true">${slab(8, 10, 28, 24, '#2342b8', 7)}${line('M14 17l5 10 5-10M29 17v10', '#fff', 3.2)}${oval(29, 14.5, 1.9, 1.9, '#ffd23e')}</svg>`;
+$('badge').innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.4 13.2 6.6 3.4 13.6 8Q16 7.3 18.4 8L25.4 3.4 28.6 13.2Q30 16.5 30 20.4 30 28.8 16 28.8 2 28.8 2 20.4 2 16.5 3.4 13.2Z" fill="#FFB547" stroke="#FFB547" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.9 9.2 7.3 6.4 10 8.1zM25.1 9.2 24.7 6.4 22 8.1z" fill="#FFE2A8"/><g stroke="#1A1740" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 15.4 11 23.4 14.6 15.4"/><path d="M17.4 15.4 21 23.4 24.6 15.4"/></g></svg>'; // the viduvish.dev logo
 let settleSize = 0;
 addEventListener('resize', () => { clearTimeout(settleSize); settleSize = setTimeout(measureStage, 80); measureStage(); });
 checkTime();
